@@ -1,0 +1,258 @@
+@font-face {
+    font-family: 'Mansalva';
+    src: url('./fonts/Mansalva-Regular.ttf') format('truetype');
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #8fb9c6;
+}
+
+.top-banner {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.bg-wrapper .bg-pic {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.banner-inner {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heading-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    background-color: rgba(143, 185, 198, 0.8);
+    padding: 10px 30px;
+    border-radius: 15px;
+}
+
+.heading-group h1 {
+    font-family: 'Mansalva', cursive;
+    font-size: 3.5rem;
+    color: white;
+}
+
+.heading-group .site-logo {
+    width: 40px;
+}
+
+.heading-group .mascot {
+    width: 80px;
+}
+
+.vid-box video {
+    width: 600px;
+    max-width: 90vw;
+    border-radius: 10px;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #f3c1c6;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+}
+
+.sticky-nav a {
+    text-decoration: none;
+    color: #4a4a4a;
+    font-weight: bold;
+    font-size: 1.2rem;
+    font-family: sans-serif;
+}
+
+#film-list {
+    background-color: white;
+}
+
+.film-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.film-item {
+    position: relative;
+    width: 250px;
+    height: 350px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.film-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hover-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.film-item:hover .hover-text {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hover-text h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-family: 'Mansalva', cursive;
+}
+
+.hover-text p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+#the-director {
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+}
+
+.director-wrap {
+    display: flex;
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.director-pic {
+    width: 45%;
+    object-fit: cover;
+}
+
+.text-content {
+    width: 55%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #d1e2b5;
+    transition: background-color 0.4s ease;
+}
+
+.text-content:hover {
+    background-color: #b5d8a6;
+}
+
+.words {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.writer {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.footer-text {
+    font-size: 0.8rem;
+    color: #666;
+    text-align: center;
+    margin-top: auto;
+}
+
+@media (max-width: 768px) {
+    .top-banner {
+        height: auto;
+        padding: 60px 0;
+    }
+
+    .heading-group h1 {
+        font-size: 2.5rem;
+    }
+    
+    .mascot {
+        width: 50px;
+    }
+
+    .film-item {
+        width: 45%;
+        height: 250px;
+    }
+
+    .director-wrap {
+        flex-direction: column;
+    }
+
+    .director-pic, .text-content {
+        width: 100%;
+    }
+    
+    .text-content {
+        padding: 30px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .film-item {
+        width: 100%;
+        height: 350px;
+    }
+}
